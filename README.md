@@ -100,6 +100,22 @@ python -m pytest tests/unit -q                    # pruebas del código de obser
 > La cuota gratuita de Gemini (≈ 20 llamadas/día por modelo) limita las evaluaciones con el modelo. `run_eval.py` descuenta
 > lo ya usado hoy y es reanudable con `--lote`.
 
+## Evaluación Final Transversal (EFT)
+
+Todo el código del proyecto está también en un cuaderno autocontenido, [`notebooks/EFT_Prismatic_Watch_AI.ipynb`](notebooks/EFT_Prismatic_Watch_AI.ipynb), que crea los archivos, ejecuta cada parte y calcula las métricas.
+
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Axelito777/prismatic-watch-ai/blob/main/notebooks/EFT_Prismatic_Watch_AI.ipynb)
+
+Antes de ejecutarlo en Colab, crea el secreto `GOOGLE_API_KEY` (ícono de la llave) con tu clave de Google AI Studio. No pegues la clave en el cuaderno.
+
+| Apartado del informe | Dónde está |
+|---|---|
+| Prompts | `src/agent/prompts.py` |
+| Pipeline RAG | `src/ingest.py`, `buscar_politicas` en `src/agent/tools.py` |
+| Agente, memoria y planificación | `src/agent/graph.py`, `src/agent/memory.py` |
+| Métricas y análisis de registros | `src/observability/`, `tests/run_eval.py`, `tests/eval_offline.py`, `dashboard/app.py` |
+| Seguridad y privacidad | `src/seguridad/`, `docs/seguridad_privacidad.md` |
+
 ## Instalación
 
 Requisitos: **Python 3.12** (las versiones fijadas no funcionan con Python 3.14) y una API key de Google Gemini (https://aistudio.google.com/apikey).
